@@ -168,6 +168,15 @@ uv sync --extra llm --extra api
 Authenticate with `ant auth login` (or set `ANTHROPIC_API_KEY`). The rules strategy, the tests and
 any replayed evaluation need no credentials.
 
+To run through the [LLM gateway](https://github.com/aksh-ay06/llm-gateway) (failover between
+upstreams, caching, a daily budget, a trace and cost record per call), set two variables. No code
+change; unset them to call the API directly again.
+
+```bash
+ANTHROPIC_BASE_URL=http://localhost:8080     # the gateway
+ANTHROPIC_API_KEY=<gateway key for claims-extract>       # for eval runs: the claims-extract-evals key (no cache)
+```
+
 Reproduce the published results without an API key:
 
 ```bash

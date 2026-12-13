@@ -76,6 +76,8 @@ class CallResult:
     from_cassette: bool = False
     request_id: str | None = None
     error: str | None = None
+    cost_source: str = "usage"  # "gateway": the LLM gateway's billed cost (a cache hit costs $0)
+    gateway_cache: str | None = None  # exact | semantic | miss | off | bypass, through the gateway
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -191,13 +193,19 @@ class AnthropicCaller:
             output_config={"effort": tier.effort},
         )
         t0 = time.perf_counter()
+        if tier.model in SERVER_FALLBACK:
+            # If the model declines, the API reruns the request on a fallback model in the same call.
+            kwargs.update(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
         try:
-            if tier.model in SERVER_FALLBACK:
-                # If the model declines, the API reruns the request on a fallback model in the same call.
-                resp = self.client.beta.messages.parse(
-                    **kwargs, betas=["server-side-fallback-2026-07-01"], fallbacks="default")
+            # The raw response carries the LLM gateway's headers: through the gateway a cached answer
+            # still reports the original call's usage, and x-gateway-cost-usd is what was billed.
+            # (Every tier uses the beta parse for this; without betas it is the same request.)
+            raw_api = getattr(self.client.beta.messages, "with_raw_response", None)
+            if raw_api is not None:
+                raw = raw_api.parse(**kwargs)
+                resp, headers = raw.parse(), raw.headers
             else:
-                resp = self.client.messages.parse(**kwargs)
+                resp, headers = self.client.beta.messages.parse(**kwargs), {}
         except anthropic.BadRequestError as e:
             return self._failed(tier, prompt_version, t0, f"bad_request: {e.message}")
         except anthropic.RateLimitError:
@@ -219,8 +227,14 @@ class AnthropicCaller:
             error = "no_parsed_output"
         else:
             data = resp.parsed_output.model_dump()
-        return CallResult(tier.name, served, prompt_version, data, usage, usage.cost(served), latency,
-                          resp.stop_reason, request_id=getattr(resp, "_request_id", None), error=error)
+        cost, source = usage.cost(served), "usage"
+        try:
+            cost, source = float(headers.get("x-gateway-cost-usd")), "gateway"
+        except (TypeError, ValueError):
+            pass
+        return CallResult(tier.name, served, prompt_version, data, usage, cost, latency,
+                          resp.stop_reason, request_id=getattr(resp, "_request_id", None), error=error,
+                          cost_source=source, gateway_cache=headers.get("x-gateway-cache"))
 
     @staticmethod
     def _failed(tier: Tier, prompt_version: str, t0: float, error: str) -> CallResult:

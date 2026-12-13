@@ -1,0 +1,16 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG35C920571
+Patient: Joseph Okafor
+DOB: 1951-02-10    Sex: Female
+Group #: GRP-30524
+Account:
+Diagnoses: M19.031
+Service lines:
+ #1 DOS 07/25/2026 | POS 11 | HCPCS L1820 | Dx ptr A | Units 1 | Charge $146.80
+ #2 DOS 08/01/2026 | POS 22 | HCPCS E0114-RR | Dx ptr A | Units 2 | Charge $161.30
+ #3 DOS 08/01/2026 | POS 12 | HCPCS J3301 | Dx ptr A | Units 1 | Charge $22.41
+ #4 DOS 07/25/2026 | POS 22 | HCPCS A7038 | Dx ptr A | Units 1 | Charge $3.46
+Total billed: $333.97
+Billing provider: Riverbend Family Medicine
+Billing NPI: 2268836410
+TIN: 22-1201896

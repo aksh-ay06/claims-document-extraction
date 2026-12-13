@@ -1,0 +1,13 @@
+CLAIM SUBMISSION SUMMARY - Pinecrest Health Plan
+Member ID: PCH518361235
+Patient: Donna Johnso
+DOB: 1987-12-31    Sex: Male
+Group #: GRP-72351
+Account: ACCT-54027
+Diagnoses: E11.9; M17.11; J44.9 F41.1
+Service lines:
+ #l DOS 11/17/2026 | POS 81 | HCPCS G0008 | Dx ptr B | Units 1 | Charge $40.13
+Total billed: $40.13
+Billing provider: Maple Grove Clinic
+Billing NPI: 1618394583
+TIN: 87-6334655

@@ -1,0 +1,14 @@
+CLAIM SUBMISSION SUMMARY - Pinecrest Health Plan
+Member ID: PCH370079753
+Patient: Thomas Brown
+DOB: 1990-02-20    Sex: Female
+Group #:
+Account: ACCT-36207
+Diagnoses: G47.33; J45.909; Z00.00; S83.241A
+Service lines:
+ #1 DOS 08/24/2026 | POS 11 | HCPCS J1100 | Dx ptr B | Units 2 | Charge $23.48
+Total billed: $23.48
+Billing provider: Ironwood Physical Medicine
+Billing NPI: 2551522529
+Referring NPI: 2770981571
+TIN: 63-7168861

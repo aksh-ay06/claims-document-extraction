@@ -1,0 +1,6 @@
+Northshore Respiratory Supply | Inv No. INV-434877 | Date 08/01/26 | Due 09/15/26
+Customer: Lakeview Mutual Claims Dept
+Qty x Item @ Price = Line
+2 x cpap device (E0601) @ 1014.23 = 2028.46
+6 x lancets box (A4259) @ 10.46 = 62.76
+Sub 2091.22  Tax 146.39  TOTAL $2,237.61

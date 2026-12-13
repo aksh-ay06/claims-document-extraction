@@ -1,0 +1,14 @@
+CLAIM SUBMISSION SUMMARY - Lakeview Mutual
+Member ID: LKV-07782690
+Patient: Betty Harris
+DOB: 1960-11-19    Sex: Male
+Group #: GRP-46712
+Account: ACCT-15359
+Diagnoses: M19.031; R06.02; N39.0; F41.1
+Service lines:
+ #1 DOS 05/14/2026 | POS 11 | HCPCS A7034-NU | Dx ptr BD | Units 3 | Charge $331.44
+Total billed: $331.44
+Billing provider: Bayside Internal Medicine
+Billing NPI: 2540692359
+Referring NPI: 2054714169
+TIN: 45-2480133

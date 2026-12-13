@@ -1,0 +1,17 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG98D625766
+Patient: Dorothy Kowalski
+DOB: 1957-08-18    Sex: Male
+Group #:
+Account: ACCT-87548
+Diagnoses: S52.501A; M25.561
+Service lines:
+ #1 DOS 08/11/2026 | POS 22 | HCPCS A7038 | Dx ptr A | Units 1 | Charge $5.97
+ #2 DOS 08/17/2026 | POS 12 | HCPCS A7030 | Dx ptr A | Units 1 | Charge $168.55
+ #3 DOS 08/10/2026 | POS 22 | HCPCS J3301 | Dx ptr A | Units 1 | Charge $27.17
+ #4 DOS 08/10/2026 | POS 12 | HCPCS A7037 | Dx ptr B | Units 1 | Charge $57.88
+Total billed: $259.57
+Billing provider: Clearwater Pulmonary Associates
+Billing NPI: 2258588492
+Referring NPI: 2956985768
+TIN: 15-5235418

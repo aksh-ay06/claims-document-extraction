@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block main %}
+<h1>{{ heading }}</h1>
+{% if rows %}
+<table>
+  <thead><tr><th>Document</th><th>Type</th><th>Set</th><th class="num">Fields flagged</th><th class="num">Fields</th><th class="num">Model cost</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td><a href="/docs/{{ r.doc_id }}" class="mono">{{ r.doc_id }}</a></td>
+      <td>{{ r.doc_type }}</td>
+      <td class="muted">{{ r.set_name or '' }}</td>
+      <td class="num">{{ r.n_review }}</td>
+      <td class="num">{{ r.n_fields }}</td>
+      <td class="num">${{ '%.4f' % r.cost_usd }}</td>
+      <td>
+        {% if r.status == 'needs_review' %}<span class="pill flag">needs review</span>
+        {% elif r.status == 'auto_accepted' %}<span class="pill ok">accepted</span>
+        {% else %}<span class="pill done">reviewed</span>{% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty">Nothing here. Run <code>extract batch --set dev</code> to fill the queue.</div>
+{% endif %}
+{% endblock %}

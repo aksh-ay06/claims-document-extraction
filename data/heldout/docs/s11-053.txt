@@ -1,0 +1,16 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG79K375660
+Patient: Robert Patel
+DOB: 2002-03-14    Sex: Female
+Group #: GRP-37344
+Account: ACCT-54986
+Diagnoses: N39.0; J45.909
+Service lines:
+ #1 DOS 08/15/2026 | POS 81 | HCPCS A7037 | Dx ptr AB | Units 3 | Charge $145.29
+ #2 DOS 08/14/2026 | POS 81 | HCPCS J1100 | Dx ptr A | Units 1 | Charge $5.44
+ #3 DOS 08/14/2026 | POS 12 | HCPCS E0431 | Dx ptr B | Units 2 | Charge $364.52
+Total billed: $515.25
+Billing provider: Oak Hollow Orthopedics
+Billing NPI: 1712428865
+Referring NPI: 1105370690
+TIN: 79-5100800

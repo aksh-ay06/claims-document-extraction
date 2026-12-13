@@ -1,0 +1,11 @@
+Pioneer Diabetic Supply Co
+Tax ID: 32-3526307
+INVOICE  Invoice #: INV-651193
+Invoice Date: June 30, 2026
+Due Date: July 30, 2026
+Bill To: Northgate Care Claims Dept  Description                                 HCPCS   Qty   Unit Price   Amount
+Nasa1 Interface For Cpap                    -       1     139.27       139.27
+Cpap Device                                 E0601   1     899.45       899.45
+Influenza Vaccine Administration            GO008   2     23.71        47.42
+Subtotal: 1086.14
+Total Due: $1,086.14

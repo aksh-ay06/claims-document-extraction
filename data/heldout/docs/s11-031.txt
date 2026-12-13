@@ -1,0 +1,16 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG93D728433
+Patient: Barbara Moore
+DOB: 1983-03-27    Sex: Female
+Group #: GRP-26049
+Account:
+Diagnoses: Z00.00; S83.241A
+Service lines
+ #1 DOS 06/09/2026 | POS 11 | HCPCS A738 | Dx ptr AB | Units 1 | Charge $8.78
+ #2 DOS 06/08/2026 | POS 22 | HCPCS E0607-NU | Dx ptr A | Units 3 | Charge $146.S8
+ #3 DOS 06/08/2026 | POS 12 | HCPCS E0601 | Dx ptr B | Units 1 | Charge $1,163.39
+Total billed: $1,318.75
+Billing provider: Ironwood Physical Medicine
+Billing NPI: 1899680445
+Referring NPI: 2297026975
+TIN: 62-7103916

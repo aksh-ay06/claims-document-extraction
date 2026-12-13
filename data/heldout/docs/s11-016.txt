@@ -1,0 +1,16 @@
+CLAIM SUBMISSION SUMMARY - Pinecrest Health Plan
+Member ID: PCH698421755
+Patient: Nancy Lopez
+DOB: 1982-04-15    Sex: Female
+Group #: GRP-72235
+Account: ACCT-84842
+Diagnoses: E66.9; Z00.00; E11.9; I10
+Service lines:
+ #1 DOS 04/26/2026 | POS 12 | HCPCS A4253-KX | Dx ptr C | Units 3 | Charge $1O6.0Z
+ #2 DOS 04/19/2026 | POS 11 | HCPCS E0143-RR | Dx ptr AB | Units 2 | Charge $275.36
+ #3 DOS 04/20/2026 | P0S 11 | HCPCS E0607-NU | Dx ptr D | Units 3 | Charge $261.27
+ #4 DOS O4/26/2026 | POS 11 | HCPCS K0001 | Dx ptr D | Units 1 | Charge $524.96
+Total billed: $1,167.61
+Billing provider: Harborview Endocrine Group
+Billing NPI: 2275846683
+TIN: 7B-6729381

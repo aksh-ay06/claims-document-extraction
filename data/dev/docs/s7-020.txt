@@ -1,0 +1,15 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG14C058663
+Patient: Kofi Johnson
+DOB: 1955-05-01    Sex: Male
+Group #: GRP-6113
+Account: ACCT-92588
+Diagnoses: I10; J45.909
+Service lines:
+ #1 DOS 03/21/2026 | POS 11 | HCPCS K0001 | Dx ptr B | Units 1 | Charge $443.70
+ #2 DOS 03/22/2026 | POS 12 | HCPCS A7037-NU | Dx ptr AB | Units 1 | Charge $47.56
+ #3 DOS 03/28/2026 | POS 12 | HCPCS L1820 | Dx ptr A | Units 1 | Charge $258.35
+Total billed: $749.61
+Billing provider: Oak Hollow Orthopedics
+Billing NPI: 1721239535
+TIN: 56-2028176

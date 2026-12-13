@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.doc_id }}{% endblock %}
+{% block head %}
+<style>
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; }
+  .page { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto;
+          background: var(--panel); border: 1px solid var(--line); padding: 8px; }
+  .page img { width: 100%; display: block; }
+  .page pre { white-space: pre-wrap; font-size: 12px; }
+  .flagged td { background: var(--flag-soft); }
+  .chip { display: inline-block; margin: 3px 4px 0 0; padding: 1px 6px; border: 1px solid var(--line);
+          border-radius: 3px; background: #fff; cursor: pointer; font-size: 12px; }
+  .chip:hover { border-color: var(--accent); }
+  .why { color: var(--bad); font-size: 12px; margin-top: 3px; }
+  .bar { display: flex; gap: 12px; align-items: center; margin-top: 18px; }
+  .bar input { max-width: 220px; }
+  @media (max-width: 1000px) {
+    .split { grid-template-columns: 1fr; }
+    .page { position: static; max-height: none; }
+  }
+</style>
+{% endblock %}
+{% block main %}
+<h1><span class="mono">{{ doc.doc_id }}</span> · {{ doc.doc_type }}
+  <span class="muted" style="font-weight:400">· {{ doc.strategy }} · ${{ '%.4f' % doc.cost_usd }}</span></h1>
+<div class="split">
+  <div class="page">
+    {% if doc.image_path %}<img src="/docs/{{ doc.doc_id }}/image" alt="Page image of {{ doc.doc_id }}">{% endif %}
+    <details {{ '' if doc.image_path else 'open' }}><summary class="muted">OCR text</summary><pre class="mono">{{ doc.text }}</pre></details>
+  </div>
+  <form method="post" action="/docs/{{ doc.doc_id }}/review">
+    {% if flagged %}
+    <h2>Needs review ({{ flagged|length }})</h2>
+    <table>
+      <thead><tr><th style="width:32%">Field</th><th>Value</th></tr></thead>
+      <tbody>
+      {% for f in flagged %}
+        <tr class="flagged">
+          <td><code>{{ f.path }}</code><div class="muted">{{ help(f.path) }}</div></td>
+          <td>
+            <input type="text" name="{{ f.path }}" id="in-{{ loop.index }}" value="{{ f.value or '' }}">
+            {% for src, v in f.candidates.items() %}{% if v %}<span class="chip" data-for="in-{{ loop.index0 }}" onclick="this.closest('td').querySelector('input').value='{{ v }}'">{{ src }}: {{ v }}</span>{% endif %}{% endfor %}
+            {% if f.reasons %}<div class="why">{{ f.reasons|map('reason')|join('; ') }}</div>{% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+    <details {{ 'open' if not flagged }}>
+      <summary><h2 style="display:inline">Accepted automatically ({{ accepted|length }})</h2></summary>
+      <table>
+        <thead><tr><th style="width:32%">Field</th><th>Value</th><th>Why accepted</th></tr></thead>
+        <tbody>
+        {% for f in accepted %}
+          <tr><td><code>{{ f.path }}</code></td>
+              <td><input type="text" name="{{ f.path }}" value="{{ f.value or '' }}"></td>
+              <td class="muted">{{ f.source }}{% if f.support %} · {{ f.support|join(', ') }}{% endif %}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </details>
+    {% if doc.status != 'reviewed' %}
+    <div class="bar">
+      <input type="text" name="_reviewer" placeholder="Your name" required>
+      <button type="submit">Save review</button>
+      <span class="muted">Saving adds this document to the eval set as a labelled example.</span>
+    </div>
+    {% else %}<p class="muted">Reviewed by {{ doc.reviewer }} at {{ doc.reviewed_at }}.</p>{% endif %}
+  </form>
+</div>
+{% endblock %}

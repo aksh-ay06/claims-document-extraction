@@ -1,0 +1,13 @@
+Pioneer Diabetic Supply Co
+Tax ID: 49-4201989
+INVOICE
+Invoice #: INV-592337
+Invoice Date: May 10, 2026
+Bill To: Pinecrest Health Plan Claims Dept
+Description                                 HCPCS   Qty   Unit Price   Amount
+Knee Orthosis With Condylar Pads            -       1     215.53       215.53
+Influenza Vaccine Administration            G0008   8     41.02        328.16
+Disposable Cpap Filter                      -       1     5.49         5.49
+Subtotal: 549.18
+Tax: 32.95
+Total Due: $582.13

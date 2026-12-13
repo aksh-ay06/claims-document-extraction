@@ -1,0 +1,9 @@
+Statement of services for Dorothy Gonzalez (member LKV-40837309, born August 7, 1974, male).
+Plan group GRP-23510; Our account reference ACCT-95524.
+Ordered by Dr Omar Haddad, NPI 2499303412.
+Conditions treated: R06.02, Z00.00, M25.561.
+On February 6, 2026 at place of service 22 we supplied E0607 (modifier NU) x1 for diagnosis B: USD 105.83.
+On January 30, 2026 at place of service 11 we supplied E0431 (modifier QF) x1 for diagnosis B: USD 136.99.
+On February 6, 2026 at place of service 11 we supplied A4259 x3 for diagnosis C: USD 56.97.
+Amount billed in total: USD 299.79.
+Submitted by Clearwater Pulmonary Associates, National Provider Identifier 2349785321, employer ID 53-7196301.

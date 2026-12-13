@@ -1,0 +1,13 @@
+CLAIM SUBMISSION SUMMARY - Pinecrest Health Plan
+Member ID: PCH746317620
+Patient: Karen Lee
+DOB: 1945-03-O6    Sex: Female
+Group #:
+Account:
+Diagnoses: E66.9; G47.33
+Service lines:
+ #1 DOS 11/01/2026 | POS 11 | HCPCS L3908-RT | Dx ptr B | Units 1 | Charge $102.39
+Total billed: $102.39
+Billing provider: Clearwater Pulmonary Associates
+Billing NPI: 1734537115
+TIN: 78-3762926

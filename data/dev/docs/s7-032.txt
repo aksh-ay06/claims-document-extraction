@@ -1,0 +1,15 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG85F298768
+Patient: Karen Miller
+DO8: 1991-07-15    Sex: Female
+Group #: GRP-5346
+Account: ACCT-41079
+Diagnoses: S83.241A
+Service 1ines:
+ #1 DOS O1/11/20Z6 | POS 11 | HCPCS L1820 | Dx ptr A | Units 1 | Charge $252.98
+ #2 DOS 01/10/2O26 | POS 11 | HCPCS A7034-NU | Dx ptr A | Units 1 | Charge $07.58  #3 DOS 01/17/Z026 | POS 11 | HCPCS E0601-KX | Dx pt A | Units 1 | Charge $948.99
+ #4 DOS 01/10/2026 | POS 81 | HCPCS A4259 | Dx ptr A | Units 1 | Charge $13.2S
+Total billed: $1,322.80
+Billing provider: Harborview Endocrine Group
+Billing NPI: 2820259036
+TIN: 59-7868448

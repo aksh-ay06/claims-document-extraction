@@ -1,0 +1,15 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG51U619665
+Patient: Carlos Lopez
+DOB: 1994-07-05    Sex: Feale
+Group #:
+Account: ACCT-93924
+Diagnoses: M54.50; M25.561
+Service lines:
+ #1 DOS 06/10/2026 | POS 12 | HCPCS A7034 | Dx ptr AB | Units 3 | Charge $410.40
+ #2 DOS 06/09/2026 | POS 11 | HCPCS E0431 | Dx ptr A | Units 1 | Charge $109.51
+Total billed: $519.91
+Billing provider: Clearwater Pulmonary Associates
+Billing NPI: 2017468143
+Referring NP: 1916146107
+TIN: 50-3853154

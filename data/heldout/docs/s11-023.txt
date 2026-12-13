@@ -1,0 +1,14 @@
+CLAIM 5UBMISSION SUMMARY - Northgate Care
+Mmber ID: NG64T721G08
+Patent: Thomas Lopez
+DOB: l56-07-06    Sex: Male
+Group #: GRP-86551
+Account:  Diagnoses: M54.50; J06.9
+5ervice lines:
+ #1 DOS 04/O4/2026 | POS 12 | HCPS L3908-LT | Dx ptr A | Units 1 | Charge $l40.92  #2 DOS 04/04/2026 | POS 12 | HCPCS A7030-NU | Dx ptr AB | Units 1 | Charge $144.66
+ #3 DOS 04/03/2026 | POS 11 | HCPCS E0431-RR | Dx ptr A | nits 2 | Charge $26.10
+Total billed: $521.68
+Billing provider: Ionwood Physical Medicine
+Billing NPI: 23B605669
+Referring NPI: 2513069981
+TIN: 80-1732641

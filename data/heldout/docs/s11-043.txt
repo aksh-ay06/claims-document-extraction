@@ -1,0 +1,10 @@
+Allied Home edical Equipment
+INVOICE
+Invoice #: INV-110301  Invoice Date: June 5, 2026
+Bill To: Pinecrest Health Plan Claims Dept
+Description                                 HCPCS   Qty   Unit Price   Amount
+Wrist Hand Orthosis                         L3908   1     146.65       146.65
+Full Face Mask For Cpap                     -       1     164.07       164.07
+Subtotal: 310.72
+Tax: 0.00
+Total Due $310.72

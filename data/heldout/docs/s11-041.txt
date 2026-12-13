@@ -1,0 +1,15 @@
+Allied Home Medical Equipment
+Tax ID: 69-1703860
+INVOICE
+Invoice #: INV-216728
+Invoice Date: November 11, 2026
+Due Date: December 26, 2026
+Bill To: Pinecrest Health Plan Claims Dept
+Description                                 HCPCS   Qty   Unit Price   Amount
+Underarm Crutches Pair                      E0l14   1     69.63        69.63
+Folding Walker With Wheels                  E0143   1     114.48       114.48
+Wrist Hand Orthosis                         L3908   1     105.30       105.30
+Folding Waler With Wheels                  E0143   2     97.60        195.20
+Subtotal: 484.6l
+Tax: 39.98
+Total Due: $524.59

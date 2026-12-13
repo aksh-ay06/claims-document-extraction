@@ -1,0 +1,8 @@
+Brightpath DME Inc  Tax ID: 15-3SB9774
+INVOICE
+Invoice #: INV-885693  Invoice Date: November 14. 2026
+Bill To: Pinecrest Health Plan Claims Dept
+Description                                 HCPCS   Qty   Unit Price   Amount
+Dexamehasone Sodium Phosphate 1njection    J1100   9     6.61         59.49
+ubtotal: 59.9
+Total Due: $59.49

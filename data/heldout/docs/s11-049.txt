@@ -1,0 +1,17 @@
+CLAIM SUBMISSION SUMMARY - Lakeview Mutual
+Member ID: LKV-36529928
+Patient: Susan Miller
+DOB: 1988-04-07    Sex: Female
+Group #: GRP-81G01
+Account: ACCT-85607
+Diagnoses: J4S.909; S83.241A
+Service lines:
+ #1 DOS 01/19/2026 | PO5 81 | HCPCS L1820 | Dx ptr AB | Units 1 | Charge $127.08
+ #2 DOS 01/19/2026 | POS 81 | HCPCS A7030 | Dx ptr AB | Units 1 | Charge $167.46
+ #3 DOS 01/18/2026 | POS 12 | HCPCS A7030-NU | Dx ptr B | Units 1 | Charge $187.91
+ #4 DOS 01/18/2026 | POS 22 | HCPCS K0001-RR | Dx ptr A | Units 1 | Charge $541.84
+Total billed: $1,024.29
+Billing proider: Clearwater Pulmonary Associates
+Billing NPI: 2117836678
+Referring NPI: 2966421408
+TIN: 81-7182119

@@ -1,0 +1,16 @@
+CLAIM SUBMISSION SUMMARY - Pinecrest Health Plan
+Member ID: PCH444534354
+Patient: Mateo Jones
+DOB: 1991-04-10    Sex: Female
+Group #: GRP-31628
+Account: ACCT-58353
+Diagnoses: R06.02; S52.501A; E78.5; M17.11
+Service lines:
+ #1 DOS 08/15/2026 | POS 81 | HCPCS J1100 | Dx ptr AC | Units 1 | Charge $5.04
+ #2 DOS 08/16/2026 | POS 22 | HCPCS G0008 | Dx ptr A | Units 2 | Charge $76.82
+ #3 DOS 08/16/2026 | POS 12 | HCPCS A4253-KX | Dx ptr AC | Units 2 | Charge $124.06
+Total billed: $205.92
+Billing provider: Summit Sleep Center
+Billing NPI: 2564841635
+Referring NPI: 1155408754
+TIN: 29-3142051

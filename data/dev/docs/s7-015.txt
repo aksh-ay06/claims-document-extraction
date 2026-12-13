@@ -1,0 +1,15 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG13D692089
+Patient: Joseph Sanchez
+DOB: 1940-07-04    Sex: Male
+Group #:
+Account: ACCT-94601
+Diagnoses: M54.50; I10
+Service lines:
+ #1 DOS 10/10/2026 | POS 12 | HCPCS E0114-RR | Dx ptr A | Units 1 | Charge $89.64
+ #2 DOS 10/10/2026 | POS 81 | HCPCS K0001-NU | Dx ptr A | Units 1 | Charge $589.37
+Total billed: $679.01
+Billing provider: Harborview Endocrine Group
+Billing NPI: 2039666302
+Referring NPI: 1353564473
+TIN: 42-0348382

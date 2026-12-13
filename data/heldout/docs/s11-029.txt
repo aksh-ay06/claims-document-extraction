@@ -1,0 +1,16 @@
+CLAIM SUBMISSION SUMMARY - Northgate Care
+Member ID: NG21M990597
+Patient: Susan Brown
+DOB: 1958-05-26    Sex: Male
+Group #:
+Account:
+Diagnoses: M17.11; M25.561; K21.9; F41.1
+Service lines:
+ #1 DOS 03/31/2026 | POS 81 | HCPCS L1820-LT | Dx ptr BC | Units 1 | Charge $265.25
+ #2 DOS 03/31/2026 | POS 12 | HCPCS A7034 | Dx ptr AC | Units 1 | Charge $135.83
+ #3 DOS 03/31/2026 | POS 11 | HCPCS E0607-NU | Dx ptr D | Units 1 | Charge $115.51
+Total billed: $516.59
+Billing provider: Riverbend Family Medicine
+Billing NPI: 2789139047
+Referring NPI: 2147830501
+TIN: 69-9892575

@@ -1,0 +1,17 @@
+CLAIM SUBMISSION SUMMARY - Lakeview Mutual
+Member ID: LKV-30792440
+Patient: Dorothy Robinson
+DOB: 1946-05-25    Sex: Male
+Group #: GRP-71069
+Account: ACCT-84231
+Diagnoses: J44.9; G47.33; I10
+Service lines:
+ #1 DOS 06/12/2026 | POS 12 | HCPCS A4259 | Dx ptr B | Units 2 | Charge $30.20
+ #2 DOS 06/12/2026 | POS 12 | HCPCS A7037-NU | Dx ptr B | Units 2 | Charge $54.82
+ #3 DOS 06/12/2026 | POS 12 | HCPCS A7034 | Dx ptr C | Units 1 | Charge $116.79
+ #4 DOS 06/12/2026 | POS 11 | HCPCS A4253-KX | Dx ptr AB | Units 2 | Charge $108.78
+Total billed: $300.59
+Billing provider: Maple Grove Clinic
+Billing NPI: 1890786662
+Referring NPI: 1313721593
+TIN: 60-1737064

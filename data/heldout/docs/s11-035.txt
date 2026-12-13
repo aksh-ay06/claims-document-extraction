@@ -1,0 +1,13 @@
+CLAIM SUBMISSION SUMMARY - Lakeview Mutual
+Member ID: LKV-43222755
+Patient: Lisa Williams
+DOB: 1992-01-07    Sex: Female
+Group #:
+Account: ACCT-64422
+Diagnoses: R06.02; G47.33; M54.50
+Service lines:
+ #1 DOS 09/13/2026 | POS 12 | HCPCS L3908-RT | Dx ptr C | Units 1 | Charge $73.98
+Total billed: $73.98
+Billing provider: Oak Hollow Orthopedics
+Billing NPI: 1768413332
+TIN: 20-6308195

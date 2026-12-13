@@ -1,0 +1,17 @@
+CLAIM SUBMISSION SMMARY - Lakeview Mutual
+Member ID: LKV-14941429
+Patient: Mateo Rairez
+DOB: 1958-01-09    Sex: Male
+Group #:
+Account: ACCT-51886
+Diagnoses: R06.02; Z00.00; J44.9; R51.9
+Service lines:
+ #1 DOS 09/1/2026 | POS 22 | HCPCS L182O | Dx ptr B | Units 1 | Charge $39.47
+ #2 DOS 09/14/2026 | POS 11 | HCPCS A7030 | Dx ptr A | Units 1 | Charge $110.98
+ #3 DOS 09/14/2026 | POS 12 | HCPCS E0431 | Dx ptr C | Units 1 | Charge $16.15
+ #4 DOS 09/l5/2026 | POS 81 | HCPCS A7034 | Dx ptr C | Units 3 | Charge $262.62
+Total billed: $773.2
+Bi1ling provider: Harborview Endocrine Group
+Billing NPI: 2127597526
+Referring NPI: l879032641
+TIN: 343580188

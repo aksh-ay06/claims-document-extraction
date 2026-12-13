@@ -1,0 +1,14 @@
+ioneer Diabetic Supply Co
+Tax ID: 72-3561313
+INVOICE
+Invoice #: INV-661396
+Invoice Date: February 15, 2026
+Bill To: Lakeview Mutual Claims Dept
+Description                                 HCPCS   Qty   Unit Price   Amount
+Folding Walker With Wheels                  E0143   1     116.72       116.72
+Disposable Cpap Filter                      A7038   4     6.11         24.44
+Folding Walker With Wheels                  E0143   1     135.86       135.86
+Underarm Crutches Pair                      -       1     69.48        69.48
+Subtotal: 34G.50
+Tax: 24.26
+Total Due: $370.76

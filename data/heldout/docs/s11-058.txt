@@ -1,0 +1,9 @@
+Sttement of services for Thomas Nuyen (member LKV-55718949, born March 20, 1954, male).
+Plan group GRP-9315.
+Conditions treated: E78.5, M2S.561.
+On August 23, 202G at place of serice 81 we supplied E0607 x1 for diagnosis A: USD 50.51.
+On August 24, 2026 at place of service 22 we supplied A7038 x1 for diagnosis A: USD 6.88.
+On August 24, 2026 at place of service 12 we supplied A7038 x1 for diagnosis B: USD 4.54.
+On August 23, 2026 at p1ace of service 81 we supplied E0431 (modifier QF) x1 for diagnosis A: USD 141.54.
+Amount billed in total: USD 203.47.
+Submitted by Riverbend Family Medicine, National Provider Identifier 978039677, employer ID 54-5058460.

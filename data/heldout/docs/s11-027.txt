@@ -1,0 +1,15 @@
+CLAIM SUBMISSION SUMMARY - Lakeview Mutual
+Member ID: LKV-52895986
+Patient: Elizabeth Jones
+DOB: 1968-11-29    Sex: Male
+Group #: GRP-42133
+Account: ACCT-38043
+Diagnoses: M54.50
+Service lines:
+ #1 DOS 04/04/2026 | POS 22 | HCPCS A4259 | Dx ptr A | Units 2 | Charge $28.58
+ #2 DOS 04/03/2026 | POS 11 | HCPCS L1820-RT | Dx ptr A | Units 1 | Charge $143.54
+Total billed: $172.12
+Billing provider: Summit Sleep Center
+Billing NPI: 1789613795
+Referring NPI: 1005472505
+TIN: 93-5988236

@@ -1,0 +1,14 @@
+CLAIM SUBM1SSION SUMMARY - Lakeview Mutual
+Member ID: LKV-6323B188  Patient: Wei Thompson
+DOB: l994-11-04    Sex: Female
+Group #: GRP-83586
+Account: ACCT-60285
+Diagnoses: R51.9; E66.9
+Service 1nes:
+ #1 DOS 09/02/2026 | POS 11 | HCPCS A7038 | Dx ptr AB | Units 1 | Charge $6.87
+ #2 DO5 09/0l/2026 | POS 22 | HCPCS A4259 | Dx ptr B | Units 1 | Charge $12.15
+ 3 DOS 09/08/2026 | POS 11 | HCPCS E0431 | Dx ptr AB | Units 1 | Charge $201.32
+Total billed: $2Z0.34  Billing provider: Ironwood Physical Mdicine
+Billing NPI: Z398Z75703
+Referring NPI: 1207455241
+TIN: 33-7525110

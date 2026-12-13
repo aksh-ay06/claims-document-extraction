@@ -1,0 +1,13 @@
+Northshre Respiratory Supply
+Tax ID: 32-408290B
+INVOICE
+Invoice #: INV-757026
+Invoice Date: June 14, 2026
+Bill To: Northgate Care Claims Dept
+Description                                 HCPCS   Qty   Unit Price   Amount
+Disposable Cpap Filter                      A7038   9     7.39         66.51
+Folding Walker With Wheels                  E0143   2     89.46        178,92
+Standard Wheelchair                         K0001   1     364.49       364.49
+Subtotal: 609.92
+Tax: 42.69
+Total Due: $652.61

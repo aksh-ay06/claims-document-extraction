@@ -1,0 +1,16 @@
+CLAIM SUBMISSION SUMMARY - Lakeview Mutual
+Member ID: LKV-67216152
+Patient: Kofi Perez
+DOB: 2001-12-12    Sex: Female
+Group #:
+Account:
+Diagnoses: J45.909; M17.11
+Service lines:
+ #1 DOS 0/15/2026 | POS 12 | HCPCS A7030-NU | Dx ptr B | Units 1 | Charge $182.08
+ #2 DOS 03/1S/2026 | POS 22 | HCPCS J3301 | Dx ptr A | Units 1 | Charge $12.76
+ #3 DOS 03/09/2026 | POS 11 | HCPCS L3908 | Dx ptr A | Units 1 | Charge $155.67
+ #4 DOS 03/08/2026 | POS 81 | HCPCS G0008 | Dx ptr A | Units 1 | Charge $41.57
+Total billed: $392.08
+8illing provider: Clearwater Pulmonary Associates
+Billing NPI: 2312339171
+TIN: 98-4480512

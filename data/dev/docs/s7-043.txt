@@ -1,0 +1,17 @@
+CLAIM SUBMISS1ON SUMMARY - Lakeiew Mutual
+Member ID: LKV-24684159
+Patient: Thomas Gonzalez
+DOB: 1940-l1-12    Sex: Male
+Group #: GRP-45008
+Account: ACCT-50692
+Diagnoses: J4.9; J06.9; Z00.00; R51.9
+Service lines:
+ #1 DOS 03/12/2026 | POS 81 | HCPCS E0143-NU | Dx ptr BD | Units 1 | Charge $106.04
+ #2 DOS 03/12/2026 | POS 81 | HCPCS J3301 | Dx ptr D | Units 1 | Charge $20.43
+ #3 DOS 03/12/2026 | POS 11 | HCPCS E0601-NU | Dx ptr A | Units 1 | Charge $676.92
+ #4 DOS 03/12/2026 | POS 11 | HCPCS J1100 | Dx ptr AD | Units 1 | Charge $7.83
+Total billed: $811.22
+Billing provider: Summit Sleep Center
+Billing NPI: 1081028429
+Referring NPI: 2404934509
+TIN: 14-3791722

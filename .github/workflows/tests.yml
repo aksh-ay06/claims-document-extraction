@@ -1,0 +1,46 @@
+# Tests and a replayed eval on every push. No API calls and no secrets: model tiers are scripted in
+# the tests, the data comes from fixed seeds, and the eval replays recorded responses
+# (evals/cassettes/), failing if a request was never recorded.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+
+      - name: Install
+        run: uv sync --frozen --extra llm --extra api
+
+      - name: Test
+        run: uv run --frozen pytest -q
+
+      - name: Eval (rules baseline, free)
+        run: uv run --frozen extract eval --set dev --strategy rules --mode live
+
+      - name: Eval (recorded model responses)
+        if: hashFiles('evals/cassettes/dev.jsonl') != ''
+        run: uv run --frozen extract eval --set dev --strategy cheap strong cascade cascade-lenient --mode replay

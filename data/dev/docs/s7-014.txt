@@ -1,0 +1,13 @@
+CLAIM SUBMISSION SUMMARY - Pinecrest Hea1th Plan
+Member ID: PCH836983218
+Patient: David Garcia
+DOB: 1962-03-12    Sex: Male
+Group #: GRP-36443
+Account: ACCT-60438
+Diagnoses: M19.031; M25.5G1
+Service lines:
+ #1 DOS 09/02/2026 | POS 12 | HCPCS E0114-RR | Dx ptr B | Units 1 | Charge $68.91
+ #2 DOS 09/01/2026 | POS 81 | HCPC5 E0431-QF | Dx ptr A | Units 1 | Charge $1G4.47
+Total billd: $233.38
+Billing provider: Riverbend Family Medicine
+Billing NPI: 1406123533  Referring NPI: 2314134265  TIN: 94-1828067

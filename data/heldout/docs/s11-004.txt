@@ -1,0 +1,16 @@
+CLAIM SUBMI5SION SUMMARY - Lakeview Mutual
+Member ID: LKV-00555944
+Patient: Joseph Hernandz
+DOB: 1956-02-12    Sex: Female
+Group #:
+Account:
+Diagnoses: E78.5; K21.9; S52.501A; E66.9
+Service lines:
+ #1 DOS 02/28/2026 | POS 22 | HCPCS J1100 | Dx ptr CD | Units 1 | Charge $12.79
+ #2 DOS 02/21/2026 | POS 81 | HCPCS E0601-NU | Dx ptr C | Units l | Charge $1,162.97
+ #3 DOS 02/21/2O26 | POS 11 | HCPCS G0008 | Dx ptr C | Units 3 | Charge $96.84
+Total blled: $1,272.60
+Billing provider: Ironwood Physical Medicine
+Billing NPI: 2955093101
+Referring NPI: 1417766023
+IN: 89-9107675

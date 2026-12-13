@@ -1,0 +1,14 @@
+Brightpath DME Inc
+Tax ID: 76-8317386
+INVOICE
+Invoice #: INV-366955
+Invoice Date: November 1, 2026
+Due Date: November 16, 2026
+Bill To: Northgate Care Claims Dept
+Description                                 HCPCS   Qty   Unit Price   Amount
+Influenza Vaccine Administration            G0008   5     27.64        138.2O
+Cpap Device                                 E0601   Z     1248.18      2496.36
+Lancets Box                                 A4259   9     13.62        122.58
+Subtotal: 2757.l4
+Tax: 0.00
+Total Due: $2,757.14

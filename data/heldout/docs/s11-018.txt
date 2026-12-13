@@ -1,0 +1,6 @@
+Billing statement from Brightpath DME Inc.
+Reference INV-40106, issued 2026-08-31, payable by 2026-09-15, addressed to Northgate Care Claims Dept.
+- Blood glucose test strips box [A4253]: 7 at USD 39.24 each, USD 274.68
+- Home blood glucose monitor [E0607]: 2 at USD 91.67 each, USD 183.34
+- Triamcinolone acetonide injection [J3301]: 10 at USD 23.33 each, USD 233.30
+Before tax USD 691.32; please remit USD 691.32.

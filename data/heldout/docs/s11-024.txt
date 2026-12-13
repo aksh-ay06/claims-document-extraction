@@ -1,0 +1,14 @@
+Pioneer Diabetic Supply Co
+Tax ID: 77-7139983
+INVICE
+Invoice #: INV-326732
+Invoice Date: October 22, 2026
+Due Date: November 2l, 2026
+Bill To: Pinecrest Health Plan Claims Dept
+Description                                 HCPCS   Qty   Unit Price   Amount
+Folding Walker With Wheels                  E0143   1     138.57       138.57
+Triamcinolone Acetonide Injection           J3301   4     27.92        111.68
+Full Face Mask For Cpap                     A703O   1     132.74       132.74
+Subtotal: 382.99
+Tax: 0.00
+Total Due: $382.99

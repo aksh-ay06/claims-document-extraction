@@ -108,9 +108,9 @@ class Store:
         if doc is None:
             raise KeyError(doc_id)
         result, doc_type = doc["result"], doc["doc_type"]
-        for path in values:  # a line item the extractors missed, added by the reviewer
+        for path in values:
             if path not in result["fields"] and LINE_PATH.match(path) and values[path] not in (None, ""):
-                kind_of(doc_type, path)  # raises KeyError for an unknown line field
+                kind_of(doc_type, path)
                 result["fields"][path] = {"path": path, "value": None, "status": "review", "source": None,
                                           "level": "LOW", "reasons": ["added_by_reviewer"], "support": [],
                                           "candidates": {}}
@@ -159,6 +159,6 @@ class Store:
         existing = []
         if self.corrections_path.exists():
             existing = [json.loads(x) for x in self.corrections_path.read_text(encoding="utf-8").splitlines() if x]
-        existing = [e for e in existing if e["doc_id"] != doc["doc_id"]]  # a re-review replaces the label
+        existing = [e for e in existing if e["doc_id"] != doc["doc_id"]]
         existing.append(row)
         self.corrections_path.write_text("".join(json.dumps(e) + "\n" for e in existing), encoding="utf-8")

@@ -36,7 +36,6 @@ PROVIDERS = ["Riverbend Family Medicine", "Summit Sleep Center", "Oak Hollow Ort
 REFERRERS = ["Dr Alan Pierce", "Dr Grace Ito", "Dr Samuel Odum", "Dr Helen Brandt", "Dr Omar Haddad"]
 VENDORS = ["Keystone Medical Supply LLC", "BrightPath DME Inc", "Northshore Respiratory Supply",
            "Allied Home Medical Equipment", "CareWay Mobility Products", "Pioneer Diabetic Supply Co"]
-# (code, plain description, low price, high price, modifiers that fit)
 HCPCS_ITEMS = [
     ("E0601", "CPAP device", 650, 1400, ["RR", "NU", "KX"]),
     ("A7030", "Full face mask for CPAP", 110, 190, ["NU"]),
@@ -71,14 +70,12 @@ class Doc:
     layout: str
     noise: str
     tags: list[str]
-    fields: dict[str, str | None]  # canonical truth
+    fields: dict[str, str | None]
     clean_text: str
-    text: str = ""  # after OCR noise
+    text: str = ""
     meta: dict = field(default_factory=dict)
 
 
-# ---------------------------------------------------------------------------------------------
-# Truth
 
 def make_npi(rng: random.Random) -> str:
     first9 = str(rng.choice([1, 2])) + "".join(str(rng.randint(0, 9)) for _ in range(8))
@@ -148,7 +145,7 @@ def claim_truth(rng: random.Random) -> tuple[dict, dict]:
     if rng.random() < 0.55:
         meta["referring"] = (rng.choice(REFERRERS), make_npi(rng))
         meta["tags"].append("referring_npi_distractor")
-    if rng.random() < 0.06:  # the page's total doesn't add up; truth is what's printed
+    if rng.random() < 0.06:
         f["total_charge"] = money(total + Decimal(rng.choice([-10, 10, 100, -1])))
         meta["tags"].append("printed_total_mismatch")
     return f, meta
@@ -196,8 +193,6 @@ def invoice_truth(rng: random.Random) -> tuple[dict, dict]:
     return f, meta
 
 
-# ---------------------------------------------------------------------------------------------
-# Rendering
 
 def d(iso: str) -> date:
     return date.fromisoformat(iso)
@@ -242,7 +237,7 @@ def render_claim(f: dict, meta: dict, layout: str) -> str:
     ref = meta.get("referring")
     sex_word = {"M": "Male", "F": "Female"}[f["patient_sex"]]
     out: list[str] = []
-    if layout == "A":  # CMS-1500 box layout
+    if layout == "A":
         out += ["HEALTH INSURANCE CLAIM FORM",
                 "APPROVED BY NATIONAL UNIFORM CLAIM COMMITTEE (NUCC) 02/12",
                 meta["payer"].upper(),
@@ -265,7 +260,7 @@ def render_claim(f: dict, meta: dict, layout: str) -> str:
                 f"28. TOTAL CHARGE   $ {fmt_money(f['total_charge'], 'boxes')}",
                 "33. BILLING PROVIDER INFO & PH #   " + f["billing_provider_name"],
                 f"    a. {f['billing_npi']}"]
-    elif layout == "B":  # payer portal export
+    elif layout == "B":
         out += [f"CLAIM SUBMISSION SUMMARY - {meta['payer']}",
                 f"Member ID: {f['member_id']}",
                 f"Patient: {meta['first']} {meta['last']}",
@@ -285,7 +280,7 @@ def render_claim(f: dict, meta: dict, layout: str) -> str:
         if ref:
             out.append(f"Referring NPI: {ref[1]}")
         out.append(f"TIN: {f['tax_id']}")
-    elif layout == "C":  # terse fax cover sheet
+    elif layout == "C":
         grp = f"      GRP {f['group_number']}" if f["group_number"] else ""
         out += [f"*** FAX *** PAGE 1/1   {meta['payer'].upper()}",
                 f"INS ID {f['member_id']}        PT NAME (L F) {last} {first}",
@@ -300,7 +295,7 @@ def render_claim(f: dict, meta: dict, layout: str) -> str:
         acct = f"   ACCT {f['patient_account_no']}" if f["patient_account_no"] else ""
         out += [f"TOT CHG {fmt_money(f['total_charge'], 'plain')}{acct}",
                 f"BILL PROV {f['billing_provider_name']} NPI {f['billing_npi']} TAX ID {f['tax_id']}"]
-    else:  # D: narrative statement, held-out only
+    else:
         sex_word = sex_word.lower()
         out.append(f"Statement of services for {meta['first']} {meta['last']} (member {f['member_id']}, "
                    f"born {fmt_date(f['patient_dob'], 'long')}, {sex_word}).")
@@ -379,7 +374,7 @@ def render_invoice(f: dict, meta: dict, layout: str) -> str:
                        f"{fmt_money(ln['unit_price'], 'plain')} {fmt_money(ln['amount'], 'plain')}")
         tax = f" SALES TAX {fmt_money(f['tax'], 'plain')}" if f["tax"] is not None else ""
         out.append(f"SUBTOTAL {fmt_money(f['subtotal'], 'plain')}{tax} BALANCE DUE {fmt_money(f['total'], 'plain')}")
-    else:  # D, held-out only
+    else:
         tid = f", taxpayer no. {f['vendor_tax_id']}" if f["vendor_tax_id"] else ""
         out.append(f"Billing statement from {vendor}{tid}.")
         parts = [f"Reference {f['invoice_number']}", f"issued {fmt_date(f['invoice_date'], 'iso')}"]
@@ -397,8 +392,6 @@ def render_invoice(f: dict, meta: dict, layout: str) -> str:
     return "\n".join(out) + "\n"
 
 
-# ---------------------------------------------------------------------------------------------
-# OCR noise
 
 CONFUSE = {"0": "O", "O": "0", "1": "l", "l": "1", "I": "1", "5": "S", "S": "5", "8": "B",
            "B": "8", "2": "Z", "6": "G", ".": ",", ",": "."}
@@ -448,7 +441,6 @@ def render_png(text: str, path: Path, rng: random.Random, noise: str) -> None:
     img.save(path, optimize=True)
 
 
-# ---------------------------------------------------------------------------------------------
 
 def generate(n: int, seed: int, layouts: str = "ABC", unseen_share: float = 0.0) -> list[Doc]:
     """n documents. With unseen_share > 0, that share uses layout D (not in `layouts`)."""
@@ -459,7 +451,6 @@ def generate(n: int, seed: int, layouts: str = "ABC", unseen_share: float = 0.0)
         layout = "D" if rng.random() < unseen_share else rng.choice(layouts)
         noise = rng.choices(["clean", "light", "heavy"], weights=[4, 4, 2])[0]
         f, meta = claim_truth(rng) if doc_type == "claim" else invoice_truth(rng)
-        # canonical truth must survive its own normalizer
         for path, value in f.items():
             kind = (LINE[doc_type][path.split(".", 1)[1]] if path.startswith("lines[")
                     else HEADER[doc_type][path])

@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from .normalize import normalize
 from .schemas import LINE, kind_of
 
-END = r"(?=[ \t]{2,}|[ \t]*$)"  # free text runs to a double space (merged lines) or end of line
+END = r"(?=[ \t]{2,}|[ \t]*$)"
 
 HEADER_PATTERNS: dict[str, dict[str, list[str]]] = {
     "claim": {
@@ -59,8 +59,6 @@ HEADER_PATTERNS: dict[str, dict[str, list[str]]] = {
     },
 }
 
-# Field is absent when the anchor matches but none of the field's patterns did (template knowledge:
-# e.g. layout C prints GRP only when there is a group number).
 ABSENT_IF_ANCHOR: dict[str, dict[str, str]] = {
     "claim": {"group_number": r"\bINS ID ", "patient_account_no": r"\bTOT CHG "},
     "invoice": {"vendor_tax_id": r"(?m)^(INVOICE$|Inv No\.|.+ \| Inv No\.)|FAX FROM ",
@@ -90,7 +88,7 @@ INVOICE_ROW_FIELDS = {"desc": "description", "code": "code", "qty": "quantity", 
 class RulesResult:
     values: dict[str, str | None] = field(default_factory=dict)
     absent: set[str] = field(default_factory=set)
-    ambiguous: set[str] = field(default_factory=set)  # matches disagreed; value is the first
+    ambiguous: set[str] = field(default_factory=set)
 
 
 def _header(doc_type: str, text: str, out: RulesResult) -> None:
@@ -105,7 +103,7 @@ def _header(doc_type: str, text: str, out: RulesResult) -> None:
                     blank = True
                 else:
                     readings.append(normalize(kind_of(doc_type, path), raw))
-        if blank and not readings:  # label printed with a blank value
+        if blank and not readings:
             out.values[path] = None
             out.absent.add(path)
             continue
@@ -113,7 +111,7 @@ def _header(doc_type: str, text: str, out: RulesResult) -> None:
             continue
         distinct = list(dict.fromkeys(readings))
         parsed = [r for r in distinct if r is not None]
-        out.values[path] = parsed[0] if parsed else None  # None here: matched but unreadable
+        out.values[path] = parsed[0] if parsed else None
         if len(distinct) > 1 or blank:
             out.ambiguous.add(path)
     for path, anchor in ABSENT_IF_ANCHOR[doc_type].items():
@@ -130,14 +128,14 @@ def _rows(doc_type: str, text: str) -> list[dict[str, str | None]]:
         return rows
     lines = text.split("\n")
     header = next((i for i, ln in enumerate(lines) if re.match(r"^Description\s+HCPCS", ln)), None)
-    if header is not None:  # layout A: a table between the header and Subtotal
+    if header is not None:
         for ln in lines[header + 1:]:
             if ln.startswith("Subtotal"):
                 break
             if m := INVOICE_ROW_A.match(ln):
                 rows.append(m.groupdict())
     rows += [m.groupdict() for m in INVOICE_ROW_B.finditer(text)]
-    if text.lstrip().startswith("FAX FROM"):  # layout C: bare rows
+    if text.lstrip().startswith("FAX FROM"):
         for ln in lines[1:]:
             if re.match(r"(INVOICE NO|SHIP/BILL|SUBTOTAL)", ln):
                 continue

@@ -28,20 +28,17 @@ DOC_LABEL = {
     "invoice": "medical supplier (DME) invoice",
 }
 
-# USD per 1M tokens: input, output, cache read. Cache writes bill at 1.25x input (5-minute TTL).
-# Haiku 5.5's rate is for prompts up to 100K tokens; these pages are ~1-2K.
 PRICES = {
     "claude-opus-5-5": (4.00, 20.00, 0.20),
     "claude-sonnet-5-5": (2.00, 10.00, 0.10),
     "claude-haiku-5-5": (0.10, 0.50, 0.01),
 }
-# Server-side refusal fallback is offered on these models only (not Haiku 5.5).
 SERVER_FALLBACK = {"claude-opus-5-5", "claude-sonnet-5-5"}
 
 
 @dataclass(frozen=True)
 class Tier:
-    name: str  # "cheap" | "strong"
+    name: str
     model: str
     effort: str
 
@@ -66,9 +63,9 @@ class Usage:
 @dataclass
 class CallResult:
     tier: str
-    model: str  # the model that served the request (a fallback may differ from the one asked for)
+    model: str
     prompt_version: str
-    data: dict | None  # the parsed structured output; None on refusal, truncation or error
+    data: dict | None
     usage: Usage
     cost_usd: float
     latency_ms: float
@@ -76,8 +73,8 @@ class CallResult:
     from_cassette: bool = False
     request_id: str | None = None
     error: str | None = None
-    cost_source: str = "usage"  # "gateway": the LLM gateway's billed cost (a cache hit costs $0)
-    gateway_cache: str | None = None  # exact | semantic | miss | off | bypass, through the gateway
+    cost_source: str = "usage"
+    gateway_cache: str | None = None
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -85,7 +82,7 @@ class CallResult:
         return d
 
 
-Caller = Callable[..., CallResult]  # (tier, prompt_version, system, user, output_model, doc_id) -> CallResult
+Caller = Callable[..., CallResult]
 
 
 def field_guide(doc_type: str) -> str:
@@ -186,7 +183,6 @@ class AnthropicCaller:
         kwargs = dict(
             model=tier.model,
             max_tokens=16000,
-            # Stable per doc type and prompt version; caches once the prefix passes the model's minimum.
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": user}],
             output_format=output_model,
@@ -194,12 +190,8 @@ class AnthropicCaller:
         )
         t0 = time.perf_counter()
         if tier.model in SERVER_FALLBACK:
-            # If the model declines, the API reruns the request on a fallback model in the same call.
             kwargs.update(betas=["server-side-fallback-2026-07-01"], fallbacks="default")
         try:
-            # The raw response carries the LLM gateway's headers: through the gateway a cached answer
-            # still reports the original call's usage, and x-gateway-cost-usd is what was billed.
-            # (Every tier uses the beta parse for this; without betas it is the same request.)
             raw_api = getattr(self.client.beta.messages, "with_raw_response", None)
             if raw_api is not None:
                 raw = raw_api.parse(**kwargs)

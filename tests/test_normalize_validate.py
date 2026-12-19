@@ -39,7 +39,7 @@ def test_codes_and_ids():
 
 
 def test_npi_check_digit():
-    assert npi_valid("1234567893")  # CMS's published example
+    assert npi_valid("1234567893")
     assert not npi_valid("1234567890")
     assert npi_valid("123456789" + npi_check_digit("123456789"))
 

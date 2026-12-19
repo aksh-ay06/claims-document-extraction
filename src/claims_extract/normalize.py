@@ -16,11 +16,9 @@ MONTHS = {name: i for i, name in enumerate(
      "october", "november", "december"], start=1)}
 MONTH_ABBR = {name[:3]: i for name, i in MONTHS.items()}
 
-# OCR swaps inside a token that must be numeric.
 DIGIT_FIX = str.maketrans({"O": "0", "o": "0", "D": "0", "Q": "0", "l": "1", "I": "1", "i": "1",
                            "|": "1", "!": "1", "S": "5", "s": "5", "B": "8", "Z": "2", "z": "2",
                            "G": "6"})
-# OCR swaps inside a token that must be letters.
 LETTER_FIX = str.maketrans({"0": "O", "1": "I", "5": "S", "8": "B", "2": "Z", "6": "G"})
 
 
@@ -71,12 +69,12 @@ def _iso(y, m, d) -> str | None:
 def norm_money(raw: str) -> str | None:
     s = raw.strip().replace("USD", "").replace("$", "").strip()
     s = fix_digits(s)
-    if m := re.fullmatch(r"(\d+) (\d{2})", s):  # CMS-1500 box 24F/28: dollars and cents in separate cells
+    if m := re.fullmatch(r"(\d+) (\d{2})", s):
         s = f"{m.group(1)}.{m.group(2)}"
     s = s.replace(" ", "")
     if re.fullmatch(r"\d{1,3}(,\d{3})*(\.\d{1,2})?|\d+(\.\d{1,2})?", s):
         s = s.replace(",", "")
-    elif re.fullmatch(r"[\d,]*,\d{2}", s):  # OCR read the decimal point as a comma
+    elif re.fullmatch(r"[\d,]*,\d{2}", s):
         s = s[:-3].replace(",", "") + "." + s[-2:]
     else:
         return None
@@ -117,7 +115,7 @@ def norm_icd_code(token: str) -> str | None:
 def norm_icd_list(raw: str | list) -> str | None:
     if isinstance(raw, list):
         raw = ",".join(str(x) for x in raw if x)
-    s = re.sub(r"(?<![A-Z0-9])[A-L][.)]\s", " ", raw.upper())  # box 21 markers "A. " "B) "
+    s = re.sub(r"(?<![A-Z0-9])[A-L][.)]\s", " ", raw.upper())
     codes = [c for c in (norm_icd_code(t) for t in re.split(r"[,;\s]+", s) if t) if c]
     return ",".join(codes) if codes else None
 
@@ -188,7 +186,6 @@ def norm_member_id(raw: str) -> str | None:
     if not m:
         return s or None
     prefix, rest = m.groups()
-    # Plan formats are letters then digits, except Northgate's fifth character (NG12A345678).
     if prefix.startswith("NG") and len(rest) == 9:
         rest = fix_digits(rest[:2]) + rest[2].translate(LETTER_FIX) + fix_digits(rest[3:])
     else:

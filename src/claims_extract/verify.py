@@ -30,12 +30,10 @@ class Level(IntEnum):
 class Assessment:
     value: str | None
     level: Level
-    reasons: list[str] = field(default_factory=list)  # what's against it
-    support: list[str] = field(default_factory=list)  # what's for it
+    reasons: list[str] = field(default_factory=list)
+    support: list[str] = field(default_factory=list)
 
 
-# Map OCR-confusable characters to one class on both sides, so a value read as "1204567893" is
-# found on a page that says "12O4567B93".
 CANON = str.maketrans({"O": "0", "D": "0", "Q": "0", "L": "1", "I": "1", "|": "1", "!": "1",
                        "S": "5", "B": "8", "Z": "2", "G": "6"})
 SEP = r"[\s.,/\-:$']*"

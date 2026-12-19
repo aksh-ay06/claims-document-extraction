@@ -29,9 +29,8 @@ from .schemas import (LINE_PATH, OUTPUT_MODELS, ResolveOut, expected_paths, help
 from .verify import Assessment, Level, assess, canon, found
 
 STRATEGIES = ("rules", "cheap", "strong", "cascade", "cascade-lenient", "cascade-rows", "cascade-resolve")
-# The money field of each service line, and the total check that vouches for every row at once.
 ROW_ANCHOR = {"claim": ("charge", "charges_sum_to_total"), "invoice": ("amount", "lines_sum_to_subtotal")}
-MISSING = object()  # the source has no reading for this path
+MISSING = object()
 
 
 @dataclass
@@ -52,8 +51,8 @@ class Reading:
 class FieldResult:
     path: str
     value: str | None
-    status: str  # accepted | review
-    source: str | None  # which tier's value this is
+    status: str
+    source: str | None
     level: str
     reasons: list[str]
     support: list[str]
@@ -118,7 +117,7 @@ def agree(doc_type: str, path: str, a: Reading, b: Reading) -> bool:
     va, vb = a.get(path), b.get(path)
     if va is MISSING or vb is MISSING:
         return False
-    if va is None or vb is None:  # both say "not on the page", for a field that may be blank
+    if va is None or vb is None:
         return (va is None and vb is None and path in a.absent and path in b.absent
                 and is_optional(doc_type, path))
     return va == vb
@@ -151,11 +150,10 @@ class Pipeline:
         result.schema_valid = result.schema_error is None
         return result
 
-    # -- one source ------------------------------------------------------------------------------
 
     def _single(self, doc_type: str, text: str, reading: Reading) -> dict[str, FieldResult]:
         paths = expected_paths(doc_type, reading.values)
-        values = {p: reading.values.get(p) for p in paths}  # no reading -> None, assessed as missing
+        values = {p: reading.values.get(p) for p in paths}
         assessed = assess(doc_type, text, values, absent=reading.absent, unparseable=reading.unparseable,
                           ambiguous=reading.ambiguous)
         out = {}
@@ -165,7 +163,6 @@ class Pipeline:
             out[p] = _result(p, a, status, reading.source, {reading.source: reading.values.get(p)})
         return out
 
-    # -- cascade ---------------------------------------------------------------------------------
 
     def _cascade(self, doc_id: str, doc_type: str, text: str, calls: list[CallResult],
                  lenient: bool, targeted: bool = False, rows: bool = False) -> dict[str, FieldResult]:
@@ -182,7 +179,6 @@ class Pipeline:
         if all(p in decided for p in paths):
             return {p: decided[p] for p in paths}
 
-        # Tier 1: the cheap model reads the whole page.
         r1 = self._extract(self.cheap, doc_id, doc_type, text, calls)
         readings.append(r1)
         paths = expected_paths(doc_type, r0.values, r1.values)
@@ -207,7 +203,7 @@ class Pipeline:
                 if p in decided or not m or int(m.group(1)) not in anchored or a1[p].level != Level.MEDIUM:
                     continue
                 if r0.get(p) is not MISSING:
-                    continue  # the rules read this field and disagreed: that is for the strong model
+                    continue
                 a = a1[p]
                 a.support.append("row_vouched_by_total")
                 decided[p] = _result(p, a, "accepted", "cheap", _cands(p, readings))
@@ -215,14 +211,12 @@ class Pipeline:
         if not todo:
             return {p: decided[p] for p in paths}
 
-        # Tier 2: the strong model. A full read of the page reuses the cached system prompt, so it
-        # costs less than a targeted request; only its readings of the open fields are used.
         if targeted:
             r2 = self._resolve(doc_id, doc_type, text, todo, readings, latest, calls)
         else:
             r2 = self._extract(self.strong, doc_id, doc_type, text, calls)
             new = [p for p in expected_paths(doc_type, r0.values, r1.values, r2.values) if p not in paths]
-            paths += new  # a line item only the strong model found
+            paths += new
             todo += new
             merged.update({p: None for p in new})
         merged2 = {**{p: (r2.values.get(p) if p in r2.values else merged.get(p)) for p in paths},
@@ -259,7 +253,6 @@ class Pipeline:
                                  list(a.support), _cands(p, readings))
         return out
 
-    # -- model calls -----------------------------------------------------------------------------
 
     def _extract(self, tier: Tier, doc_id: str, doc_type: str, text: str, calls: list) -> Reading:
         call = self.caller(tier, EXTRACT_PROMPT, system_prompt(EXTRACT_PROMPT, doc_type),
@@ -288,7 +281,7 @@ class Pipeline:
         for item in call.data.get("fields", []):
             p = item.get("path")
             if p not in wanted or p in out.values:
-                continue  # paths we didn't ask about are ignored
+                continue
             value = item.get("value")
             if value is None:
                 out.values[p] = None

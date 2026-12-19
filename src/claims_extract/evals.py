@@ -60,7 +60,7 @@ def score_doc(doc: LabelledDoc, result) -> list[dict]:
         fr = result.fields.get(p)
         pred = fr.value if fr else None
         if p not in doc.fields and pred is None:
-            continue  # a line field the label doesn't have and the strategy left empty
+            continue
         rows.append({"path": p, "key": field_key(p), "gold": gold, "pred": pred, "correct": pred == gold,
                      "accepted": bool(fr) and fr.status == "accepted", "source": fr.source if fr else None})
     return rows

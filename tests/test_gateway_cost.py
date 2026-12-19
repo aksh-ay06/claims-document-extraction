@@ -40,7 +40,7 @@ def test_gateway_cache_hit_logged_as_free(tmp_path):
     r = call(stub({"x-gateway-cost-usd": "0", "x-gateway-cache": "exact"}), log=log)
     assert r.data == {"member_id": "M1"} and r.request_id == "req_1"
     assert r.cost_usd == 0.0 and r.cost_source == "gateway" and r.gateway_cache == "exact"
-    assert r.usage.input_tokens == 1000  # the original call's usage, kept for the record
+    assert r.usage.input_tokens == 1000
     row = json.loads(log.read_text(encoding="utf-8"))
     assert row["cost_usd"] == 0.0 and row["cost_source"] == "gateway" and row["gateway_cache"] == "exact"
 

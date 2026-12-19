@@ -13,7 +13,6 @@ from decimal import Decimal
 
 from .schemas import LINE_PATH, line_indexes
 
-# Member ID formats of the (fictional) plans in the synthetic data. In production this is payer config.
 MEMBER_ID_PATTERNS = {
     "Pinecrest Health Plan": r"PCH\d{9}",
     "Lakeview Mutual": r"LKV-\d{8}",
@@ -65,10 +64,9 @@ def format_ok(kind: str, value: str | None) -> bool:
         case "name":
             return bool(re.fullmatch(r"[A-Z' -]+, [A-Z' -]+", value))
         case _:
-            return True  # the normalizer already enforced the shape (EIN, ICD, HCPCS, ...)
+            return True
 
 
-# CMS place-of-service codes that appear on professional and DME claims (subset).
 POS_CODES = {"01", "02", "03", "04", "10", "11", "12", "13", "14", "15", "19", "20", "21", "22",
              "23", "24", "31", "32", "33", "34", "41", "42", "49", "50", "53", "65", "71", "72",
              "81", "99"}
@@ -79,7 +77,7 @@ class Check:
     name: str
     fields: tuple[str, ...]
     ok: bool
-    strong: bool  # a pass is evidence the fields are right, not just "not obviously wrong"
+    strong: bool
 
 
 def _dec(v: str | None) -> Decimal | None:
@@ -116,8 +114,6 @@ def cross_checks(doc_type: str, values: dict[str, str | None]) -> list[Check]:
             q, u, a = values.get(lp(i, "quantity")), values.get(lp(i, "unit_price")), values.get(lp(i, "amount"))
             if q and u and a:
                 ok = (int(q) * Decimal(u)).quantize(Decimal("0.01")) == Decimal(a)
-                # With quantity 1 the check only says unit price == amount, which a row read off by
-                # one column also satisfies; it vouches for nothing.
                 out.append(Check(f"line_math[{i}]", (lp(i, "quantity"), lp(i, "unit_price"), lp(i, "amount")),
                                  ok, int(q) > 1))
         amounts = [values.get(lp(i, "amount")) for i in idx]
@@ -134,8 +130,6 @@ def cross_checks(doc_type: str, values: dict[str, str | None]) -> list[Check]:
         inv, due = values.get("invoice_date"), values.get("due_date")
         if inv and due:
             out.append(Check("due_on_or_after_invoice", ("invoice_date", "due_date"), due >= inv, False))
-        # A row can balance and still sit at the wrong index (a row the reader skipped shifts the
-        # rest). Row arithmetic vouches for a line only when the lines also add up to the subtotal.
         if not any(c.name == "lines_sum_to_subtotal" and c.ok for c in out):
             out = [Check(c.name, c.fields, c.ok, False) if c.name.startswith("line_math") else c for c in out]
     return out

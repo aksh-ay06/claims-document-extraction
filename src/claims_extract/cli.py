@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .cascade import STRATEGIES, Pipeline
 
-SETS = {  # name: (seed, n, unseen layout share)
+SETS = {
     "dev": (7, 60, 0.0),
     "heldout": (11, 60, 0.25),
 }

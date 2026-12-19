@@ -16,7 +16,7 @@ def test_noise_levels():
 
 
 def test_rules_exact_on_clean_known_layouts():
-    for d in generate(200, 3):  # layouts A-C only
+    for d in generate(200, 3):
         r = extract(d.doc_type, d.clean_text)
         for path, gold in d.fields.items():
             assert r.values.get(path, "MISSING") == gold, (d.doc_id, d.layout, path)

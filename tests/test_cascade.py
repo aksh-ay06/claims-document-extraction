@@ -15,7 +15,6 @@ def test_rules_vouch_for_total_by_arithmetic(docs):
     caller = ScriptedCaller(lambda *a: pytest.fail("no model call expected"))
     d = next(x for x in docs if x.noise == "clean" and x.layout != "D" and not x.tags and x.doc_type == "claim"
              and "lines[1].charge" in x.fields)
-    # Rules settle what arithmetic vouches for; everything else still needs a second reader.
     result = Pipeline(caller).run(d.doc_id, d.doc_type, d.text, "rules")
     assert result.fields["total_charge"].level == "HIGH"
 
@@ -115,5 +114,5 @@ def test_reference_numbers_fix_unambiguous_ocr_swaps():
     from claims_extract.normalize import normalize
     assert normalize("text_id", "1NV-485045") == "INV-485045"
     assert normalize("text_id", "ACCT-GO530") == "ACCT-60530"
-    assert normalize("text_id", "GRP-AB12CD") == "GRP-AB12CD"  # not a numeric reference: left alone
-    assert normalize("text_id", "IV-26686") == "IV-26686"      # a dropped character can't be fixed
+    assert normalize("text_id", "GRP-AB12CD") == "GRP-AB12CD"
+    assert normalize("text_id", "IV-26686") == "IV-26686"

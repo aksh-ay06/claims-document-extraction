@@ -19,7 +19,6 @@ from .normalize import ICD_RE
 DocType = Literal["claim", "invoice"]
 DOC_TYPES: tuple[str, ...] = ("claim", "invoice")
 
-# path -> kind (the normalizer and validator to use)
 HEADER: dict[str, dict[str, str]] = {
     "claim": {
         "member_id": "member_id",
@@ -153,8 +152,6 @@ def help_for(doc_type: str, path: str) -> str:
     return FIELD_HELP[doc_type][field_name(path)]
 
 
-# ---------------------------------------------------------------------------------------------
-# Validated output: what the claims system receives.
 
 HCPCS = r"^[A-V]\d{4}$"
 
@@ -239,9 +236,6 @@ def to_model(doc_type: str, flat: dict) -> tuple[BaseModel | None, str | None]:
         return None, "; ".join(f"{'.'.join(map(str, err['loc']))}: {err['msg']}" for err in e.errors()[:5])
 
 
-# ---------------------------------------------------------------------------------------------
-# What the models answer in (structured outputs). Values are raw strings: the same normalizers
-# then run on model output, rule output and reviewer input.
 
 class ClaimLineOut(BaseModel):
     date_of_service: str | None
